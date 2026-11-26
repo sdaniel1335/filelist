@@ -60,14 +60,14 @@ class files extends app
   public function index()
   {
     $user_id = auth_user_id();
-    $stmt = $this->db->prepare('SELECT id, folder, name, size_bytes, created_at FROM ' . $this->table('files') . ' WHERE user_id = ? ORDER BY name, id');
+    $stmt = $this->db->prepare('SELECT id, folder, name, size_bytes, created_at, note FROM ' . $this->table('files') . ' WHERE user_id = ? ORDER BY name, id');
     $stmt->bind_param('i', $user_id);
     $stmt->execute();
-    $stmt->bind_result($id, $folder, $name, $size_bytes, $created_at);
+    $stmt->bind_result($id, $folder, $name, $size_bytes, $created_at, $note);
     $groups = array('B' => array(), 'P' => array(), 'W' => array());
     while ($stmt->fetch()) {
       if (isset($groups[$folder])) {
-        $groups[$folder][] = array('id' => $id, 'name' => $name, 'size_bytes' => $size_bytes, 'created_at' => $created_at);
+        $groups[$folder][] = array('id' => $id, 'name' => $name, 'size_bytes' => $size_bytes, 'created_at' => $created_at, 'note' => $note);
       }
     }
     $stmt->close();
@@ -129,6 +129,24 @@ class files extends app
     $stmt->execute();
     $stmt->close();
     $this->flash('success', 'Fájl átnevezve.');
+    $this->redirect('/');
+  }
+  public function save_note()
+  {
+    $this->require_csrf();
+    $file = $this->owned_file();
+    if (!isset($_POST['note']) || !is_string($_POST['note'])
+      || !preg_match('/\A[^\x00-\x1f\x7f]{0,120}\z/u', $_POST['note'])) {
+      $this->fail('A megjegyzés legfeljebb 120 karakteres és egysoros lehet.');
+    }
+    $note = trim($_POST['note']);
+    $user_id = auth_user_id();
+    $stmt = $this->db->prepare('UPDATE ' . $this->table('files') . ' SET note = ? WHERE id = ? AND user_id = ?');
+    $stmt->bind_param('sii', $note, $file['id'], $user_id);
+    $saved = $stmt->execute();
+    $stmt->close();
+    if (!$saved) { $this->fail('A megjegyzés mentése sikertelen.'); }
+    $this->flash('success', 'Megjegyzés mentve.');
     $this->redirect('/');
   }
   public function delete()

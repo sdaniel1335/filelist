@@ -14,7 +14,15 @@
       <thead><tr><th>Fájlnév</th><th>Méret</th><th>Feltöltés</th><th>Műveletek</th></tr></thead>
       <tbody><?php foreach ($items as $file) { ?>
         <tr>
-          <td class="filename"><a href="<?php echo url('/download'); ?>?id=<?php echo (int) $file['id']; ?>"><?php echo file_escape($file['name']); ?></a></td>
+          <td class="filename">
+            <a href="<?php echo url('/download'); ?>?id=<?php echo (int) $file['id']; ?>"><?php echo file_escape($file['name']); ?></a>
+            <form class="file-note" method="post" action="<?php echo url('/note'); ?>">
+              <input type="hidden" name="_csrf" value="<?php echo file_escape(auth_csrf_token()); ?>">
+              <input type="hidden" name="id" value="<?php echo (int) $file['id']; ?>">
+              <input type="text" name="note" maxlength="120" placeholder="Megjegyzés" aria-label="Megjegyzés ehhez a fájlhoz: <?php echo file_escape($file['name']); ?>" value="<?php echo file_escape($file['note']); ?>">
+              <button type="submit">Mentés</button>
+            </form>
+          </td>
           <td><?php echo number_format($file['size_bytes'] / 1024, 1, ',', ' '); ?> KB</td>
           <td><?php echo file_escape($file['created_at']); ?></td>
           <td><div class="file-actions">

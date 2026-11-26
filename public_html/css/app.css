@@ -19,6 +19,9 @@ button.danger { color: #a11b27; background: white; border-color: #d9afb4; }
 .table-scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; text-align: left; }
 td, th { padding: 12px 10px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
 th { color: #58677a; font-size: 13px; } td.filename { overflow-wrap: anywhere; min-width: 160px; }
+.file-note { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.file-note input, .file-note button { font-size: 12px; padding: 2px 5px; }
+.file-note input { width: 9em; min-width: 0; }
 summary { color: #205cb1; cursor: pointer; } details form { display: flex; gap: 8px; margin-top: 10px; }
 .empty { padding: 30px 0; color: #58677a; }
 .alert { padding: 12px 16px; margin-top: 12px; border-radius: 6px; background: #e1f3e8; }

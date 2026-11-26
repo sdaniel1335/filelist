@@ -14,6 +14,7 @@ Filelist organizes per-user uploads into B, P and W folders, with downloads, ren
 * Owner-checked downloads served as attachments, without browser previews or server-side execution.
 * User login, password changes, CSRF protection and flash messages.
 * Responsive tables, inline rename forms and JavaScript deletion confirmations.
+* Editable per-file notes below each filename, up to 120 characters.
 * MySQLi, optional database table prefixes, Apache URL rewriting and subdirectory support.
 * No Composer dependency; PHP 5.3+ compatible.
 
@@ -38,6 +39,12 @@ Filelist organizes per-user uploads into B, P and W folders, with downloads, ren
 **Security:** Change the default credentials before exposing the application to the internet. Keep `private_html` inaccessible to direct HTTP requests and use production configuration. Apache must honor the supplied storage `.htaccess` access restrictions; Nginx requires an equivalent server-side deny rule. Verify that a direct request for a stored file returns 403 or 404.
 
 ## Configuration
+
+For an existing installation, add the note column once before deploying the updated app. Use the prefixed table name if you configured `DB_PREFIX`.
+
+```sql
+ALTER TABLE `files` ADD COLUMN `note` varchar(120) NOT NULL DEFAULT '';
+```
 
 * Application settings: `private_html/app/config/app.php` (`APP_URL` is optional).
 * Database settings: `private_html/app/config/db.php` (`DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_CHAR`, `DB_TIME`, `DB_PREFIX`).

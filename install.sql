@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS `files` (
   `folder` enum('B','P','W') NOT NULL,
   `storage_key` char(64) NOT NULL UNIQUE,
   `name` varchar(240) NOT NULL,
+  `note` varchar(120) NOT NULL DEFAULT '',
   `size_bytes` bigint UNSIGNED NOT NULL,
   `created_at` datetime NOT NULL,
   KEY `user_folder` (`user_id`, `folder`)

@@ -1,4 +1,6 @@
 .idea/
+.deploy.ini
+
 /vendor/
 private_html/storage/*
 !private_html/storage/.htaccess

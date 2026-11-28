@@ -1,6 +1,6 @@
 # Filelist
 
-Lightweight private file manager built on [VC Framework](https://github.com/dsoos1290/vcframework) for PHP 5.3 and newer.
+Lightweight private file manager built on [VC Framework](https://github.com/sdaniel1335/vcframework) for PHP 5.3 and newer.
 
 Filelist organizes per-user uploads into B, P and W folders, with downloads, renaming and deletion in a compact interface.
 

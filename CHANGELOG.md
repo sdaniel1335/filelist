@@ -2,11 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.1.0] - 2026-11-13
+## [0.1.0] - 2026-11-29
 
 ### Added
 
-- Initial Filelist application built on [VC Framework](https://github.com/dsoos1290/vcframework) with PHP 5.3+ compatibility.
+- Initial Filelist application built on [VC Framework](https://github.com/sdaniel1335/vcframework) with PHP 5.3+ compatibility.
 - Per-user file uploads, downloads, renaming and deletion.
 - Fixed B, P and W folders with separate home-page tables and automatic hiding of empty folders.
 - Single-file uploads up to 25 MiB, allowing duplicate filenames without overwriting stored content.

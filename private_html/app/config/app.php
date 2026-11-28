@@ -1,6 +1,6 @@
 <?php
-// define('APP_NAME', 'VC Framework');
-// define('APP_PROJECT_URL', 'https://github.com/sdaniel1335/vcframework');
+define('APP_NAME', 'Filelist');
+define('APP_PROJECT_URL', 'https://github.com/sdaniel1335/filelist');
 define('APP_VER', '0.1.0');
 define('APP_TZ', 'Europe/Budapest');
 define('APP_ENV', 'prod');
